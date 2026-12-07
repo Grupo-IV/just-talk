@@ -1,0 +1,27 @@
+name: Tarefa técnica
+description: Infra-estrutura, CI, refactor ou outro trabalho técnico
+title: "Tarefa: "
+labels: ["tipo: tarefa"]
+body:
+  - type: textarea
+    id: objectivo
+    attributes:
+      label: Objectivo
+    validations:
+      required: true
+  - type: textarea
+    id: conclusao
+    attributes:
+      label: Critérios de conclusão
+      value: |
+        - [ ] …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [Frontend, Backend, DevOps, QA/Testes, UX/UI, Gestão, Documentação]
+  - type: markdown
+    attributes:
+      value: "Se a estimativa passar de 2 dias, divida a tarefa antes de a puxar para **In progress**."

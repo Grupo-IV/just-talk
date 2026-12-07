@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Política do quadro ScrumBan
+    url: https://github.com/Grupo-IV/just-talk/blob/main/docs/gestao/scrumban.md
+    about: Colunas, limites WIP, Definition of Ready e Definition of Done.
