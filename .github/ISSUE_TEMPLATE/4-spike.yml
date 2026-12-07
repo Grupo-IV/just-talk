@@ -1,0 +1,25 @@
+name: Spike
+description: Investigação com timebox para reduzir incerteza
+title: "Spike: "
+labels: ["tipo: spike"]
+body:
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Pergunta a responder
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      placeholder: "máx. 2 dias"
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado esperado
+      description: Prova de conceito, recomendação escrita, decisão a registar em docs/
+    validations:
+      required: true

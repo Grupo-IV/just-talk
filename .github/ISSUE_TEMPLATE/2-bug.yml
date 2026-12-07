@@ -1,0 +1,50 @@
+name: Bug
+description: Comportamento diferente do esperado
+title: "Bug: "
+labels: ["tipo: bug"]
+body:
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade
+      description: "Crítica 24 h · Alta 3 dias · Média próxima iteração · Baixa backlog (PI)"
+      options:
+        - "Crítica (voz não funciona, perda de dados)"
+        - "Alta (pontuação errada, Duel dessincronizado)"
+        - "Média (erro visual que não impede o uso)"
+        - "Baixa (cosmético)"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador, dispositivo e ambiente
+      placeholder: "Chrome 131 / Android 14 / ambiente de testes"
+    validations:
+      required: true
+  - type: textarea
+    id: anexos
+    attributes:
+      label: Capturas de ecrã ou logs

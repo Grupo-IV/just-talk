@@ -1,0 +1,45 @@
+name: User story
+description: Funcionalidade com valor para o utilizador
+title: "US: "
+labels: ["tipo: user story"]
+body:
+  - type: textarea
+    id: historia
+    attributes:
+      label: História
+      description: Formato "Como <perfil>, quero <acção> para que <benefício>".
+      placeholder: Como estudante, quero … para que …
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceitação
+      description: Verificáveis, de preferência em Dado / Quando / Então.
+      value: |
+        - [ ] Dado … quando … então …
+        - [ ] …
+    validations:
+      required: true
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: Tarefas (cada uma ≤ 2 dias)
+      value: |
+        - [ ] …
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade (MoSCoW)
+      options: [Must, Should, Could, "Won't"]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [Frontend, Backend, DevOps, QA/Testes, UX/UI, Gestão, Documentação]
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas, dependências e riscos
