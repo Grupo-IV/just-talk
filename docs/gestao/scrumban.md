@@ -42,7 +42,7 @@ Projects ("Item closed → Done", "PR merged → Done", etc.). Correspondência 
 - [ ] História no formato "Como… quero… para que…" ou objectivo técnico claro
 - [ ] Critérios de aceitação verificáveis
 - [ ] Estimativa ≤ 2 dias (senão, dividir)
-- [ ] Campos do board preenchidos: Priority, Area, Estimate, Iteration, Milestone
+- [ ] Campos do board preenchidos: MoSCoW, Area, Estimate, Iteration, Milestone
 - [ ] Dependências conhecidas e não bloqueantes
 
 ## Definition of Done
@@ -58,7 +58,7 @@ Projects ("Item closed → Done", "PR merged → Done", etc.). Correspondência 
 | Campo | Valores | Uso |
 |---|---|---|
 | Status | Backlog, Ready, In progress, In review, Done | coluna do quadro |
-| Priority | Must, Should, Could, Won't | MoSCoW; atraso > 1 semana → reduzir ao conjunto Must |
+| MoSCoW | Must, Should, Could, Won't | prioridade; atraso > 1 semana → reduzir ao conjunto Must. O campo "Priority" nativo do GitHub não é usado |
 | Area | Frontend, Backend, DevOps, QA/Testes, UX/UI, Gestão, Documentação | frente de trabalho |
 | Estimate | número, em dias de trabalho (0,5 · 1 · 2) | itens > 2 dias são divididos |
 | Iteration | Iterações 0–4 e S15 (ver abaixo) | planeamento quinzenal |
