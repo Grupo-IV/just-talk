@@ -5,15 +5,15 @@ A política completa do quadro está em [docs/gestao/scrumban.md](docs/gestao/sc
 
 ## Fluxo de trabalho
 
-1. **Puxe** a issue de maior prioridade da coluna **Ready (A Fazer)** e atribua-a a si.
-   Antes, confirme que não tem já 2 itens em **In progress**.
+1. **Puxe** a issue de maior prioridade da coluna **Ready** e atribua-a a si (pull system).
+   Antes, confirme que não tem já 2 itens em **In Progress** (WIP limit).
 2. Crie um branch a partir da `main`:
    - `feature/<n.º-issue>-descricao-curta` para funcionalidades
    - `fix/<n.º-issue>-descricao-curta` para bugs
    - `chore/…`, `docs/…`, `test/…` para o resto
 3. Faça commits pequenos no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/):
    `feat(voz): captura de áudio com Web Speech API`, `fix(api): …`, `docs: …`, `test: …`, `chore(ci): …`.
-4. Abra um Pull Request com o template, escreva `Closes #<n.º>` e mova o cartão para **In review**.
+4. Abra um Pull Request com o template, escreva `Closes #<n.º>` e mova o cartão para **Review**.
 5. Outro membro revê. O PR só entra na `main` com **1 aprovação** e o CI verde.
 6. Após o merge, a issue fecha e o cartão passa para **Done**.
 

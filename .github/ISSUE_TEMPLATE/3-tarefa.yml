@@ -24,4 +24,4 @@ body:
       options: [Frontend, Backend, DevOps, QA/Testes, UX/UI, Gestão, Documentação]
   - type: markdown
     attributes:
-      value: "Se a estimativa passar de 2 dias, divida a tarefa antes de a puxar para **In progress**."
+      value: "Se a estimativa passar de 2 dias, divida a tarefa antes de a puxar para **In Progress**."
