@@ -43,6 +43,26 @@ No Linux ou macOS:
 
 A API responde em [GET /health](http://127.0.0.1:8000/health) com HTTP 200 e `{"status":"ok"}`. O [OpenAPI interactivo](http://127.0.0.1:8000/docs) está disponível no mesmo servidor.
 
+## Base de dados local
+
+Use Docker com o plugin Compose. Na raiz do repositório, crie o ficheiro local de configuração a partir de `.env.example`.
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --wait db
+```
+
+No Linux ou macOS, use `cp .env.example .env` para criar a cópia. O PostgreSQL 16 ouve em `127.0.0.1:5432` e guarda os dados no volume `postgres_data`. Se alterar a porta ou as credenciais em `.env`, actualize também `DATABASE_URL`. Quando existir no ambiente do processo, `DATABASE_URL` tem precedência sobre o ficheiro local.
+
+Com o ambiente virtual e as dependências do backend já instalados, aplique a migração a partir de `backend/`.
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m alembic current
+```
+
+No Linux ou macOS, use `.venv/bin/python` nos mesmos comandos. A revisão `0001_create_users` cria a tabela `users`. Use `docker compose down` para parar a base de dados e conservar o volume.
+
 ## Verificações
 
 | Pasta | Verificar | Formatar |
