@@ -1,0 +1,17 @@
+name: Sinal de trabalho em issue
+
+on:
+  push:
+    branches:
+      - '*/*-*'
+
+permissions: {}
+
+jobs:
+  sinalizar:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Sinalizar o push ao Project
+        run: echo 'Push recebido numa branch candidata.'
