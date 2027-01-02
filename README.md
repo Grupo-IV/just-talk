@@ -67,9 +67,15 @@ No Linux ou macOS, use `.venv/bin/python` nos mesmos comandos. A revisão `0001_
 
 | Pasta | Verificar | Formatar |
 | --- | --- | --- |
-| `frontend/` | `npm run lint`, `npm run format:check`, `npm run build` | `npm run format` |
+| `frontend/` | `npm run lint`, `npm run format:check`, `npm test`, `npm run build` | `npm run format` |
 | `backend/` | `python -m ruff check .`, `python -m ruff format --check .`, `python -m pytest` | `python -m ruff format .` |
 
 Para os comandos do backend, use o Python do ambiente virtual criado acima.
+
+## Integração contínua
+
+O CI corre nos pull requests para `main` e nos pushes para essa branch. O check **CI Just Talk** reúne as verificações do frontend e do backend. No backend, o CI aplica as migrações a um PostgreSQL 16 temporário e publica o relatório de cobertura em **Actions**.
+
+Para repetir o teste de integração localmente, aplique as migrações numa base PostgreSQL 16 de teste e defina `TEST_DATABASE_URL` com o endereço dessa base antes de correr `pytest`.
 
 [Como contribuir](CONTRIBUTING.md) · [Gestão do projecto](docs/gestao/README.md)
