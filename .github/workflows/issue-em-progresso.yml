@@ -1,0 +1,145 @@
+name: Issue em progresso
+
+on:
+  workflow_run:
+    workflows: [Sinal de trabalho em issue]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  verificar:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      issue: ${{ steps.trabalho.outputs.issue }}
+    steps:
+      - name: Verificar a branch, a issue e as alterações
+        id: trabalho
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          AUTOR: ${{ github.event.workflow_run.actor.login }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$BRANCH" =~ ^[a-z][a-z0-9-]*/([1-9][0-9]{0,8})-[[:alnum:]][[:alnum:]._\-]*$ ]]; then
+            echo 'A branch não segue o formato tipo/NUMERO-descricao.'
+            exit 0
+          fi
+          issue="${BASH_REMATCH[1]}"
+
+          if ! dados=$(gh api "repos/$GITHUB_REPOSITORY/issues/$issue" 2>&1); then
+            if [[ "$dados" == *'(HTTP 404)'* ]]; then
+              echo "A issue #$issue não existe neste repositório."
+              exit 0
+            fi
+            printf '%s\n' "$dados" >&2
+            exit 1
+          fi
+
+          if ! jq -e --arg autor "$AUTOR" '
+            .state == "open" and (.pull_request == null)
+            and any(.assignees[]?; (.login | ascii_downcase) == ($autor | ascii_downcase))
+          ' <<< "$dados" > /dev/null; then
+            echo "A issue #$issue está fechada ou o autor do push não é responsável por ela."
+            exit 0
+          fi
+
+          alteracoes=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$COMMIT?per_page=1" \
+            --jq '.ahead_by > 0 and ((.files // []) | length > 0)')
+          if [[ "$alteracoes" != true ]]; then
+            echo 'O push ainda não contém alterações em relação à branch principal.'
+            exit 0
+          fi
+
+          printf 'issue=%s\n' "$issue" >> "$GITHUB_OUTPUT"
+
+  mover:
+    needs: verificar
+    if: needs.verificar.outputs.issue != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: project-3-issue-${{ needs.verificar.outputs.issue }}
+      cancel-in-progress: false
+    environment:
+      name: project-automation
+      deployment: false
+    steps:
+      - name: Mover o cartão de Ready para In progress
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          ISSUE: ${{ needs.verificar.outputs.issue }}
+          PROJECT_NUMBER: '3'
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::warning::Configure PROJECT_TOKEN no ambiente project-automation.'
+            exit 0
+          fi
+
+          dados=$(gh api graphql -f owner="$GITHUB_REPOSITORY_OWNER" -f repo="${GITHUB_REPOSITORY#*/}" \
+            -F project="$PROJECT_NUMBER" -F issue="$ISSUE" -f query='
+              query($owner: String!, $repo: String!, $project: Int!, $issue: Int!) {
+                organization(login: $owner) {
+                  projectV2(number: $project) {
+                    id
+                    field(name: "Status") {
+                      ... on ProjectV2SingleSelectField { id options { id name } }
+                    }
+                  }
+                }
+                repository(owner: $owner, name: $repo) {
+                  issue(number: $issue) {
+                    state
+                    projectItems(first: 100) {
+                      nodes {
+                        id
+                        isArchived
+                        project { id }
+                        fieldValueByName(name: "Status") {
+                          ... on ProjectV2ItemFieldSingleSelectValue { name }
+                        }
+                      }
+                    }
+                  }
+                }
+              }' --jq .data)
+
+          projeto=$(jq -er '.organization.projectV2.id' <<< "$dados")
+          campo=$(jq -er '.organization.projectV2.field.id' <<< "$dados")
+          estado=$(jq -er '
+            .organization.projectV2.field.options[] | select(.name == "In progress") | .id
+          ' <<< "$dados")
+          cartao=$(jq -r --arg projeto "$projeto" '
+            select(.repository.issue.state == "OPEN")
+            | .repository.issue.projectItems.nodes[]
+            | select(.project.id == $projeto and (.isArchived | not))
+            | select(.fieldValueByName.name == "Ready") | .id
+          ' <<< "$dados")
+
+          if [[ -z "$cartao" ]]; then
+            echo "A issue #$ISSUE já não está elegível em Ready no Project #$PROJECT_NUMBER."
+            exit 0
+          fi
+
+          gh api graphql -f p="$projeto" -f i="$cartao" -f f="$campo" -f s="$estado" -f query='
+            mutation($p: ID!, $i: ID!, $f: ID!, $s: String!) {
+              updateProjectV2ItemFieldValue(input: {
+                projectId: $p, itemId: $i, fieldId: $f, value: { singleSelectOptionId: $s }
+              }) { projectV2Item { id } }
+            }' --silent
+          echo "Issue #$ISSUE movida para In progress."

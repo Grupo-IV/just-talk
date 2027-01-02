@@ -11,6 +11,7 @@ A política completa do quadro está em [docs/gestao/scrumban.md](docs/gestao/sc
    - `feature/<n.º-issue>-descricao-curta` para funcionalidades
    - `fix/<n.º-issue>-descricao-curta` para bugs
    - `chore/…`, `docs/…`, `test/…` para o resto
+   - Nas branches de issues, use sempre `tipo/número-descricao`. O primeiro push com alterações pode mover a issue para **In progress**. Veja a [automação do quadro](docs/gestao/automacao-do-quadro.md).
 3. Faça commits pequenos no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/):
    `feat(voz): captura de áudio com Web Speech API`, `fix(api): …`, `docs: …`, `test: …`, `chore(ci): …`.
 4. Abra um Pull Request com o template, escreva `Closes #<n.º>` e mova o cartão para **Review**.
