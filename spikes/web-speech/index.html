@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Just Talk · Prova de voz</title>
+  </head>
+  <body>
+    <main>
+      <h1>Prova de reconhecimento de voz</h1>
+      <p>
+        Escolha a variante, inicie o microfone e diga uma palavra em inglês.
+      </p>
+
+      <label for="language">Variante de inglês</label>
+      <select id="language">
+        <option value="en-US">Inglês dos EUA (en-US)</option>
+        <option value="en-GB">Inglês do Reino Unido (en-GB)</option>
+      </select>
+      <button id="start" type="button" disabled>Iniciar microfone</button>
+      <button id="stop" type="button" disabled>Terminar</button>
+
+      <p id="connection"></p>
+      <p id="status" role="status">A verificar o suporte do navegador.</p>
+      <h2>Transcrição provisória</h2>
+      <p id="interim">—</p>
+      <h2>Resultados finais</h2>
+      <ol id="results"></ol>
+      <p><small>Os resultados aparecem nesta página durante o teste.</small></p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
